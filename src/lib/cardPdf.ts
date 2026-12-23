@@ -1,6 +1,7 @@
 import business from '../config/business'
 import { MARK_PARTS } from '../components/ui/BrandMark'
 import { directionsLink } from './links'
+import { GMAIL_PARTS, isGmail } from '../components/ui/icons'
 
 /**
  * Printable PDF of the business card front, in the site palette (2HS blue and yellow).
@@ -104,6 +105,19 @@ function drawIcon(ctx: Ctx, d: string, cx: number, cy: number, size: number, col
   ctx.restore()
 }
 
+/** The Gmail logo, `w` wide, centred on (cx, cy). */
+function drawGmail(ctx: Ctx, cx: number, cy: number, w: number) {
+  const k = w / 88
+  ctx.save()
+  ctx.translate(cx - w / 2 - 52 * k, cy - (66 * k) / 2 - 42 * k)
+  ctx.scale(k, k)
+  for (const [d, color] of GMAIL_PARTS) {
+    ctx.fillStyle = color
+    ctx.fill(new Path2D(d))
+  }
+  ctx.restore()
+}
+
 function drawNfc(ctx: Ctx, cx: number, cy: number, size: number) {
   const k = size / 24
   ctx.save()
@@ -141,7 +155,8 @@ function rows() {
   const out: { icon: string; text: string; uri: string; brand?: string }[] = []
   if (contact.phone) out.push({ icon: ICONS.phone, text: contact.phoneDisplay ?? contact.phone, uri: `tel:${contact.phone}` })
   if (contact.phone2) out.push({ icon: ICONS.phone, text: contact.phone2Display ?? contact.phone2, uri: `tel:${contact.phone2}` })
-  if (contact.email) out.push({ icon: ICONS.mail, text: contact.email, uri: `mailto:${contact.email}` })
+  if (contact.email)
+    out.push({ icon: ICONS.mail, text: contact.email, uri: `mailto:${contact.email}`, brand: isGmail(contact.email) ? 'gmail' : undefined })
   if (contact.website)
     out.push({ icon: ICONS.globe, text: contact.websiteDisplay ?? contact.website.replace(/^https?:\/\//, ''), uri: contact.website })
   if (out.length < 3) {
@@ -249,11 +264,23 @@ export function drawCardFront(ctx: Ctx, logoImage?: CanvasImageSource & { width:
   const links: CardLink[] = []
   list.forEach((row, i) => {
     const ry = y + i * rowH
-    ctx.fillStyle = brandFill(ctx, row.brand, x0, ry) ?? blue(ctx, x0, ry - 9, x0 + 18, ry + 9)
-    ctx.beginPath()
-    ctx.arc(x0 + 8.5, ry, 8.5, 0, Math.PI * 2)
-    ctx.fill()
-    drawIcon(ctx, row.icon, x0 + 8.5, ry, 10, '#ffffff')
+    if (row.brand === 'gmail') {
+      // Gmail logo on a white disc with a fine ring.
+      ctx.fillStyle = '#ffffff'
+      ctx.strokeStyle = theme.line ?? '#d9e4ef'
+      ctx.lineWidth = 0.6
+      ctx.beginPath()
+      ctx.arc(x0 + 8.5, ry, 8.2, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.stroke()
+      drawGmail(ctx, x0 + 8.5, ry, 10.4)
+    } else {
+      ctx.fillStyle = brandFill(ctx, row.brand, x0, ry) ?? blue(ctx, x0, ry - 9, x0 + 18, ry + 9)
+      ctx.beginPath()
+      ctx.arc(x0 + 8.5, ry, 8.5, 0, Math.PI * 2)
+      ctx.fill()
+      drawIcon(ctx, row.icon, x0 + 8.5, ry, 10, '#ffffff')
+    }
     ctx.fillStyle = theme.ink
     fitText(ctx, row.text, x0 + 24, ry + 3.8, maxX - x0 - 24, 500, 10.6, FONT_TEXT)
     links.push({ rect: [x0, ry - 10.5, maxX - x0, 21], uri: row.uri })

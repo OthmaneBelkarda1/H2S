@@ -2,7 +2,7 @@ import { Globe, Mail, MapPin, Phone, ShoppingBag } from 'lucide-react'
 import type { ReactNode } from 'react'
 import business from '../config/business'
 import { directionsLink, hasLocation, mailLink, telLink, whatsappLink } from '../lib/links'
-import { BRAND_COLORS, SocialIcon, WhatsAppIcon } from './ui/icons'
+import { BRAND_COLORS, GmailIcon, SocialIcon, WhatsAppIcon, isGmail } from './ui/icons'
 import SaveContactButton from './SaveContactButton'
 
 interface Action {
@@ -13,6 +13,8 @@ interface Action {
   ariaLabel: string
   /** Official app colour behind a white icon (WhatsApp, Instagram, Facebook). */
   brand?: string
+  /** Full-colour app logo on a white disc (Gmail). */
+  logo?: boolean
 }
 
 /**
@@ -29,7 +31,11 @@ export const quickActions = (): Action[] => {
   else if (contact.orderUrl)
     actions.push({ label: contact.orderLabel ?? 'Écrire', href: contact.orderUrl, icon: <ShoppingBag size={17} strokeWidth={1.9} />, external: true, ariaLabel: `${contact.orderLabel ?? 'Écrire'} par message` })
   if (contact.email)
-    actions.push({ label: 'E-mail', href: mailLink(contact.email), icon: <Mail size={17} strokeWidth={1.9} />, ariaLabel: `Envoyer un e-mail à ${contact.email}` })
+    actions.push(
+      isGmail(contact.email)
+        ? { label: 'E-mail', href: mailLink(contact.email), icon: <GmailIcon size={19} />, logo: true, ariaLabel: `Envoyer un e-mail à ${contact.email}` }
+        : { label: 'E-mail', href: mailLink(contact.email), icon: <Mail size={17} strokeWidth={1.9} />, ariaLabel: `Envoyer un e-mail à ${contact.email}` },
+    )
   if (contact.website)
     actions.push({ label: 'Site web', href: contact.website, icon: <Globe size={17} strokeWidth={1.9} />, external: true, ariaLabel: `Site web ${contact.websiteDisplay ?? contact.website}` })
   if (hasLocation(business))
@@ -62,7 +68,11 @@ export default function ContactActions() {
               <span
                 style={action.brand ? { background: action.brand } : undefined}
                 className={`grid size-9 place-items-center rounded-full transition-transform group-hover:-translate-y-0.5 ${
-                  action.brand ? 'text-white shadow-[0_4px_12px_-5px_rgba(0,0,0,0.35)]' : 'bg-surface text-berry ring-1 ring-line'
+                  action.brand
+                    ? 'text-white shadow-[0_4px_12px_-5px_rgba(0,0,0,0.35)]'
+                    : action.logo
+                      ? 'bg-white shadow-[0_4px_12px_-6px_rgba(0,0,0,0.25)] ring-1 ring-line'
+                      : 'bg-surface text-berry ring-1 ring-line'
                 }`}
               >
                 {action.icon}

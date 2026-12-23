@@ -26,6 +26,27 @@ export function WhatsAppIcon({ size = 20, ...props }: IconProps) {
   )
 }
 
+/** Gmail logo (multicolour M), drawn on a 88 × 66 grid. Shared with the PDF card. */
+export const GMAIL_VIEWBOX = '52 42 88 66'
+export const GMAIL_PARTS: [string, string][] = [
+  ['M58 108h14V74L52 59v43c0 3.32 2.69 6 6 6', '#4285F4'],
+  ['M120 108h14c3.32 0 6-2.69 6-6V59l-20 15', '#34A853'],
+  ['M120 48v26l20-15v-8c0-7.42-8.47-11.65-14.4-7.2', '#FBBC04'],
+  ['M72 74V48l24 18 24-18v26L96 92', '#EA4335'],
+  ['M52 51v8l20 15V48l-5.6-4.2c-5.94-4.45-14.4-.22-14.4 7.2', '#C5221F'],
+]
+export const isGmail = (email?: string) => Boolean(email && /@(gmail|googlemail)\.com$/i.test(email.trim()))
+
+export function GmailIcon({ size = 20, ...props }: IconProps) {
+  return (
+    <svg width={size} height={(size * 66) / 88} viewBox={GMAIL_VIEWBOX} aria-hidden {...props}>
+      {GMAIL_PARTS.map(([d, fill]) => (
+        <path key={fill} d={d} fill={fill} />
+      ))}
+    </svg>
+  )
+}
+
 /** Contactless / NFC mark: concentric arcs radiating from a point. */
 const nfcArc = (r: number) => {
   const a = (52 * Math.PI) / 180

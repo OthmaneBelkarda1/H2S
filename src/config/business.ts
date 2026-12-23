@@ -47,7 +47,7 @@ export const business: BusinessConfig = {
     whatsapp: '212640672927',
     email: '2hsetude.projet@gmail.com',
     address: {
-      street: 'Avenue Abdelkrim El Khatib, Al Wifaq',
+      street: 'Avenue Abdelkrim El Khatib',
       details: 'Café Abou Alfllah, 2ème étage, Appartement\u00a0N°4',
       city: 'Témara',
       country: 'Maroc',
