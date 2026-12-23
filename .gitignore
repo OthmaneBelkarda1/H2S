@@ -1,0 +1,6 @@
+node_modules
+dist
+*.local
+.vercel
+# Original client files (logo, old business card): not published
+source-photos

@@ -1,0 +1,121 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/manrope/wght.css';
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource/montserrat/latin-600.css';
+@import '@fontsource/montserrat/latin-700.css';
+@import '@fontsource/montserrat/latin-800.css';
+
+/*
+ * Brand tokens. Values are overridden at runtime from src/config/business.ts
+ * (see applyTheme in main.tsx), so every utility below follows the client palette.
+ */
+@theme {
+  --color-cream: #f5f8fc;
+  --color-blush: #e4eef8;
+  --color-berry: #1d6fa8;
+  --color-berry-dark: #155a8a;
+  --color-rose: #fdda20;
+  --color-plum: #13212f;
+  --color-muted: #5a6b7c;
+  --color-line: #d9e4ef;
+  --color-gold: #f2c200;
+  /* Card / button surfaces, and text on primary (blue) buttons. */
+  --color-surface: #ffffff;
+  --color-on-primary: #ffffff;
+
+  --font-display: 'Manrope Variable', 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  /* Montserrat: the typeface of the 2HS logo. */
+  --font-logo: 'Montserrat', 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-cream font-sans text-plum antialiased;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--color-rose) 40%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-berry);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Small uppercase label above titles. */
+  .eyebrow {
+    @apply font-display text-[11px] font-semibold tracking-[0.22em] uppercase;
+  }
+
+  .container-x {
+    @apply mx-auto w-full max-w-[1080px] px-5 sm:px-8;
+  }
+
+  /* Faint blueprint grid: fine lines every 12px, a stronger line every 48px. */
+  .grid-pattern {
+    background-image:
+      linear-gradient(var(--color-berry) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-berry) 1px, transparent 1px),
+      linear-gradient(color-mix(in srgb, var(--color-berry) 45%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--color-berry) 45%, transparent) 1px, transparent 1px);
+    background-size:
+      48px 48px,
+      48px 48px,
+      12px 12px,
+      12px 12px;
+  }
+
+  /* Blue hairline divider with a small yellow square in the middle (the sun of the logo). */
+  .ornament {
+    @apply mx-auto flex w-32 items-center gap-2;
+  }
+  .ornament::before,
+  .ornament::after {
+    content: '';
+    @apply h-px flex-1;
+    background: linear-gradient(90deg, transparent, var(--color-berry));
+  }
+  .ornament::after {
+    background: linear-gradient(90deg, var(--color-berry), transparent);
+  }
+
+  /* Pressable surface: light scale feedback on touch. */
+  .pressable {
+    transition:
+      transform 0.3s var(--ease-soft),
+      background-color 0.3s var(--ease-soft),
+      border-color 0.3s var(--ease-soft),
+      box-shadow 0.3s var(--ease-soft);
+  }
+  .pressable:active {
+    transform: scale(0.97);
+    transition-duration: 0.08s;
+  }
+}
+
+@utility pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
