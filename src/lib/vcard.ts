@@ -58,6 +58,7 @@ export function buildVCard(config: BusinessConfig, photoJpegBase64?: string): st
     const { street, details = '', city, country, postalCode = '' } = contact.address
     lines.push(`ADR;TYPE=WORK;CHARSET=UTF-8:;${escape(details)};${escape(street)};${escape(city)};;${escape(postalCode)};${escape(country)}`)
   }
+  if (contact.geo) lines.push(`GEO:${contact.geo.lat};${contact.geo.lng}`)
   lines.push(`NOTE;CHARSET=UTF-8:${escape(`${company.activity}. ${company.slogan}`)}`)
   if (photoJpegBase64) lines.push(`PHOTO;ENCODING=b;TYPE=JPEG:${photoJpegBase64}`)
   lines.push('END:VCARD')

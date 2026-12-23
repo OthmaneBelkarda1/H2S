@@ -119,6 +119,11 @@ export interface ContactConfig {
    * without a postal address.
    */
   mapsUrl?: string
+  /**
+   * Optional exact position (WGS 84, decimal degrees), given by the client.
+   * When set, "Itinéraire" guides to this point and the vCard carries GEO.
+   */
+  geo?: { lat: number; lng: number }
   /** Optional: the address section, directions and vCard ADR are hidden when absent. */
   address?: {
     street: string

@@ -91,24 +91,24 @@
   transform: translate3d(0, calc(var(--sy, 0) * 0.16px), 0);
 }
 .cx-panorama {
-  mask-image: linear-gradient(to bottom, transparent 0%, black 7%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 10%);
 }
 
 /* ── Crane: pick a beam from the stack, set it on top of the building ─── */
 
 .cx-trolley {
-  animation: cx-trolley 11s ease-in-out infinite;
+  animation: cx-trolley 8s ease-in-out infinite;
 }
 .cx-cable {
   transform-box: fill-box;
   transform-origin: top;
-  animation: cx-cable 11s ease-in-out infinite;
+  animation: cx-cable 8s ease-in-out infinite;
 }
 .cx-hook {
-  animation: cx-hook 11s ease-in-out infinite;
+  animation: cx-hook 8s ease-in-out infinite;
 }
 .cx-beam {
-  animation: cx-beam 11s linear infinite;
+  animation: cx-beam 8s linear infinite;
 }
 
 @keyframes cx-trolley {
@@ -139,7 +139,7 @@
 /* ── Truck ─────────────────────────────────────────────────────────────── */
 
 .cx-truck {
-  animation: cx-truck 26s linear infinite;
+  animation: cx-truck 22s linear -11s infinite; /* already on site at load */
 }
 .cx-wheel {
   animation: cx-spin 0.9s linear infinite;

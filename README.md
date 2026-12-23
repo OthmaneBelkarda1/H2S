@@ -51,8 +51,8 @@ Sources : la fiche « Le Bureau d’Études Techniques (BET) » communiquée par
 - **Téléphone** : +212 6 40 67 29 27 (fiche BET). Le 2e numéro de l’ancienne carte (+212 6 32 51 12 75) n’est pas repris. Pour l’ajouter : `contact.phone2` / `phone2Display`.
 - **WhatsApp** : même numéro (à confirmer avec le client).
 - **E-mail** : 2HSETUDE.PROJET@GMAIL.COM, écrit en minuscules (`2hsetude.projet@gmail.com`, même adresse : la casse ne compte pas dans un e-mail).
-- **Adresse** : Boulevard Docteur Abdelkrim El Khatib, Al Wifaq, Témara, au-dessus du café Aboulfalah, 2ème étage, Appartement N°4 (localisation confirmée par le client). La rue et le quartier sont le titre de la section ; le café, l’étage et l’appartement sont sur la ligne `details`.
-- **Itinéraire** : pas de lien Google Maps fourni. Le bouton cherche « Boulevard Docteur Abdelkrim El Khatib, Al Wifaq, Témara, Maroc ». Dès que le client envoie le lien de son épingle, le renseigner dans `contact.mapsUrl`.
+- **Adresse** : Boulevard Dr Abdelkrim El Khatib, Al Wifaq, Témara, au-dessus du café Aboulfalah, 2ème étage, Appartement N°4 (localisation confirmée par le client). La rue et le quartier sont le titre de la section ; le café, l’étage et l’appartement sont sur la ligne `details`.
+- **Itinéraire** : position exacte communiquée par le client, latitude 33.9265625, longitude -6.928296875 (`contact.geo`). Le bouton guide jusqu’à ce point sur Google Maps, et la vCard contient le champ GEO. Un lien d’épingle Google Maps (`contact.mapsUrl`) serait prioritaire s’il est ajouté.
 - **Logo** : le fichier reçu (`source-photos/logo-2hs.png`) ne fait que 250 × 236 px. Il a été **redessiné en vectoriel** (`public/brand/logo.svg`, 14 Ko, net à toutes les tailles) : immeubles et toits retracés en polygones à angles vifs, soleil en cercle parfait, arc de l’horizon en courbes, lettrage « 2HS » (Montserrat Bold) et « ETUDE ET EXPERTISE » (Montserrat Medium) en vrais contours de police, couleurs prélevées sur l’original. `logo.png` (2000 px, fond transparent) est rendu depuis le SVG par `npm run render:assets` et sert à la carte PDF et à l’image de partage. Le favicon reprend les immeubles et le soleil, en vectoriel. Si le client retrouve son fichier source (AI, PDF, SVG), le mettre à la place de `logo.svg` et relancer `npm run render:assets`.
 - **Photo** : aucune. Le logo sert d’avatar. Pour ajouter un portrait : `profile.photo` (WebP) et `profile.photoJpeg` (vCard).
 - **Site web, réseaux sociaux** : non renseignés. Ils apparaissent automatiquement dès qu’ils sont ajoutés (`contact.website`, `social`).
@@ -68,7 +68,7 @@ Tout ce qui est propre au client est dans **`src/config/business.ts`**. Les comp
 | `company` | Nom affiché, `legalName` (vCard, PDF), activité, slogan, ligne au-dessus du titre (`eyebrow`) |
 | `logo` | Fichier `src` (+ taille, texte alternatif). Sans fichier, emblème de secours (immeubles + soleil) et wordmark `2HS / ÉTUDE ET EXPERTISE` |
 | `profile` | Prénom, nom, fonction (`role`), diplôme (`qualification`), `photo` / `photoJpeg` optionnels |
-| `contact` | Téléphone (E.164 + affichage), 2e numéro, WhatsApp, e-mail, site, adresse (`street`, `details`, `city`, `country`), lien Google Maps (`mapsUrl`) |
+| `contact` | Téléphone (E.164 + affichage), 2e numéro, WhatsApp, e-mail, site, adresse (`street`, `details`, `city`, `country`), lien Google Maps (`mapsUrl`), position exacte (`geo`) |
 | `theme` | Palette : `background`, `soft` (bleu pâle), `primary` (bleu, boutons et texte d’accent), `primaryDark`, `rose` (jaune du soleil, décor), `ink` (texte), `surface`, `onPrimary`, `muted`, `line`, `gold` (jaune des ornements) |
 | `categories` | Cartes « domaines » : titre, description, icône (`blueprint`, `building`, `coordination`, `expertise`, `control`…), message WhatsApp ; carte finale `cta` |
 | `quote` | Message WhatsApp prérempli |

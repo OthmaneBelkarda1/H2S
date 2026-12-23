@@ -47,13 +47,13 @@ export const business: BusinessConfig = {
     whatsapp: '212640672927',
     email: '2hsetude.projet@gmail.com',
     address: {
-      street: 'Boulevard Docteur Abdelkrim El Khatib, Al Wifaq',
+      street: 'Boulevard Dr Abdelkrim El Khatib, Al Wifaq',
       details: 'Au-dessus du café Aboulfalah, 2ème étage, Appartement\u00a0N°4',
       city: 'Témara',
       country: 'Maroc',
     },
-    // Pas de lien Google Maps fourni : l’itinéraire cherche l’adresse.
-    // Ajouter ici le lien de l’épingle (maps.app.goo.gl/…) dès qu’il est communiqué.
+    // Position exacte du bureau, communiquée par le client : l’itinéraire guide jusqu’à ce point.
+    geo: { lat: 33.9265625, lng: -6.928296875 },
   },
 
   // Couleurs du logo 2HS : bleu #2482C2 (bâtiments), jaune #FDDA20 (soleil).

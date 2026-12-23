@@ -3,7 +3,7 @@ import { Share2 } from 'lucide-react'
 import business from '../config/business'
 import AnimatedLogo from './ui/AnimatedLogo'
 import BrandMark from './ui/BrandMark'
-import ConstructionBackdrop from './ConstructionBackdrop'
+import { ConstructionPanorama, ConstructionSides } from './ConstructionBackdrop'
 import ContactActions from './ContactActions'
 import { EASE } from './ui/Reveal'
 
@@ -13,16 +13,16 @@ export default function Hero({ onShare }: { onShare: () => void }) {
 
   return (
     <header className="relative isolate overflow-hidden bg-[linear-gradient(180deg,var(--color-blush)_0%,var(--color-cream)_100%)]">
-      {/* Decor: faint blueprint grid fading out, a blue glow, a yellow "sun" glow, and the animated construction scene */}
+      {/* Decor: faint blueprint grid fading out, a blue glow, a yellow "sun" glow, drawing boards on large screens */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="grid-pattern absolute inset-0 opacity-[0.07] [mask-image:radial-gradient(ellipse_at_50%_20%,black,transparent_70%)]" />
         <div className="absolute -top-24 -left-24 size-72 rounded-full bg-berry/10 blur-3xl" />
         <div className="absolute top-20 -right-24 size-64 rounded-full bg-rose/25 blur-3xl" />
-        <ConstructionBackdrop />
+        <ConstructionSides />
       </div>
 
-      <div className="container-x pt-[max(1rem,env(safe-area-inset-top))] pb-[218px] lg:pb-[300px]">
-        <nav className="flex items-center justify-between" aria-label="En-tête">
+      <div className="container-x pt-[max(1rem,env(safe-area-inset-top))]">
+        <nav className="relative z-10 flex items-center justify-between" aria-label="En-tête">
           <p className="eyebrow text-berry">{company.eyebrow}</p>
           <button
             type="button"
@@ -33,12 +33,17 @@ export default function Hero({ onShare }: { onShare: () => void }) {
             <Share2 size={17} strokeWidth={1.9} />
           </button>
         </nav>
+      </div>
 
+      {/* The construction site, right at the top: on screen as soon as the card opens */}
+      <ConstructionPanorama className="-mt-3 h-[178px] w-full sm:h-[210px] lg:-mt-6 lg:h-[270px]" />
+
+      <div className="container-x pb-9 lg:pb-14">
         <m.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: EASE }}
-          className="mx-auto mt-5 flex max-w-[420px] flex-col items-center text-center lg:mt-8"
+          className="mx-auto mt-4 flex max-w-[420px] flex-col items-center text-center lg:mt-6"
         >
           {logo.src ? (
             <h1 className="w-[min(13.5rem,62vw)]">

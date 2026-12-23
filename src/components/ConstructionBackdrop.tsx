@@ -2,24 +2,26 @@ import { useEffect, useRef, type CSSProperties } from 'react'
 import './construction.css'
 
 /**
- * Animated construction site behind the hero, in blueprint line art (styles and
- * keyframes: src/components/construction.css).
+ * Animated construction site at the top of the hero, in blueprint line art
+ * (styles and keyframes: src/components/construction.css).
  *
- *  Panorama (bottom of the hero, always shown):
- *   - far city whose windows light up one by one (parallax layer);
- *   - a steel frame going up floor by floor, welding sparks at the top, cladding
- *     and windows after each floor; when it is finished the dimensions draw
- *     themselves and the lights come on, then the cycle starts again;
+ *  ConstructionPanorama (top of the page, in the flow, on every screen):
+ *   - far city whose windows light up (parallax layer);
+ *   - a steel frame going up floor by floor in ~4 s, welding sparks at the top,
+ *     cladding and windows; then the dimensions draw themselves, the lights come
+ *     on and the finished building holds before the cycle starts again;
  *   - a tower crane: the trolley picks a beam from the stack and sets it on top;
- *   - a concrete mixer truck driving across the site.
- *  Sides (large screens): a floor plan and an elevation drawn like on a drawing board.
+ *   - a concrete mixer truck driving across the site (already on screen at load).
+ *  ConstructionSides (large screens, behind the content): a floor plan and an
+ *  elevation drawn like on a drawing board.
  *
  * No JS per frame: CSS keyframes only. Scroll parallax updates one CSS variable.
  * Paused off screen; finished and still with reduced motion.
  */
-export default function ConstructionBackdrop() {
-  const ref = useRef<HTMLDivElement>(null)
 
+/** Pauses the animations of `el` while it is off screen; optional scroll parallax variable. */
+function useSiteMotion(parallax: boolean) {
+  const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const el = ref.current
     if (!el) return
@@ -40,32 +42,40 @@ export default function ConstructionBackdrop() {
           })
         : undefined
     io?.observe(el)
-    window.addEventListener('scroll', onScroll, { passive: true })
+    if (parallax) window.addEventListener('scroll', onScroll, { passive: true })
     return () => {
       io?.disconnect()
       window.removeEventListener('scroll', onScroll)
       cancelAnimationFrame(raf)
     }
-  }, [])
+  }, [parallax])
+  return ref
+}
 
+export function ConstructionPanorama({ className = '' }: { className?: string }) {
+  const ref = useSiteMotion(true)
   return (
-    <div ref={ref} aria-hidden className="cx pointer-events-none absolute inset-0 overflow-hidden">
+    <div ref={ref} aria-hidden className={`cx cx-panorama pointer-events-none relative overflow-hidden ${className}`}>
       <style>{SITE_KEYFRAMES}</style>
-      <div className="absolute inset-0 mx-auto hidden max-w-[1240px] lg:block">
-        <FloorPlan className="cx-side absolute top-[12%] left-4 w-[250px] xl:left-10 xl:w-[290px]" />
-        <Elevation className="cx-side absolute top-[10%] right-4 w-[250px] xl:right-10 xl:w-[290px]" />
-      </div>
-      <div className="cx-panorama absolute inset-x-0 bottom-0 h-[220px] lg:h-[300px]">
-        <svg viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice" className="cx-far absolute inset-0 h-full w-full">
-          <FarCity />
-        </svg>
-        <svg viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice" className="absolute inset-0 h-full w-full" fill="none" strokeLinecap="round" strokeLinejoin="round">
-          <Ground />
-          <Building />
-          <Crane />
-          <Truck />
-        </svg>
-      </div>
+      <svg viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice" className="cx-far absolute inset-0 h-full w-full">
+        <FarCity />
+      </svg>
+      <svg viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice" className="absolute inset-0 h-full w-full" fill="none" strokeLinecap="round" strokeLinejoin="round">
+        <Ground />
+        <Building />
+        <Crane />
+        <Truck />
+      </svg>
+    </div>
+  )
+}
+
+export function ConstructionSides() {
+  const ref = useSiteMotion(false)
+  return (
+    <div ref={ref} aria-hidden className="cx pointer-events-none absolute inset-0 mx-auto hidden max-w-[1240px] lg:block">
+      <FloorPlan className="cx-side absolute top-[46%] left-4 w-[250px] xl:left-10 xl:w-[290px]" />
+      <Elevation className="cx-side absolute top-[42%] right-4 w-[250px] xl:right-10 xl:w-[290px]" />
     </div>
   )
 }
@@ -78,13 +88,13 @@ const FLOORS = 7
 const FH = 22
 const TOP = G - FLOORS * FH // 72
 const level = (k: number) => G - k * FH
-const CYCLE = 20 // s, building cycle
+const CYCLE = 12 // s, building cycle: built in ~4 s, then held lit
 
 /** Deterministic pseudo-random numbers (same drawing on every visit). */
 const rng = (seed: number) => () => ((seed = (seed * 9301 + 49297) % 233280) / 233280)
 
 /** When floor k (1-based) starts, in % of the building cycle. */
-const floorAt = (k: number) => 5 + (k - 1) * 7.5
+const floorAt = (k: number) => 1 + (k - 1) * 4.5
 
 /** Generated keyframes: one per floor (frame, cladding), the sparks path and the lights. */
 const SITE_KEYFRAMES = (() => {

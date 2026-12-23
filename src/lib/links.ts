@@ -18,16 +18,20 @@ export const fullAddress = (config: BusinessConfig, withDetails = true) => {
 }
 
 /** True when the practice can be located: a postal address or a Google Maps link. */
-export const hasLocation = (config: BusinessConfig) => Boolean(config.contact.address || config.contact.mapsUrl)
+export const hasLocation = (config: BusinessConfig) => Boolean(config.contact.address || config.contact.mapsUrl || config.contact.geo)
 
 /**
- * The office on Google Maps: the configured Maps link when there is one,
- * else directions to the street address (no invented coordinates). The company
- * name and the floor / apartment line are left out: Maps matches the street better.
+ * Directions to the office on Google Maps: the configured Maps link when there is
+ * one, else the exact position (`geo`), else the street address (no invented
+ * coordinates; the company name and floor / apartment line are left out, Maps
+ * matches the street better).
  */
-export const directionsLink = (config: BusinessConfig) =>
-  config.contact.mapsUrl ||
-  `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(fullAddress(config, false))}`
+export const directionsLink = (config: BusinessConfig) => {
+  const { mapsUrl, geo } = config.contact
+  if (mapsUrl) return mapsUrl
+  const destination = geo ? `${geo.lat},${geo.lng}` : fullAddress(config, false)
+  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}`
+}
 
 /**
  * Link of a "write to us" action: a WhatsApp chat (with an optional prefilled
