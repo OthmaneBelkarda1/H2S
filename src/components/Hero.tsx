@@ -1,6 +1,7 @@
 import { m } from 'framer-motion'
 import { Share2 } from 'lucide-react'
 import business from '../config/business'
+import AnimatedLogo from './ui/AnimatedLogo'
 import BrandMark from './ui/BrandMark'
 import ConstructionBackdrop from './ConstructionBackdrop'
 import ContactActions from './ContactActions'
@@ -20,7 +21,7 @@ export default function Hero({ onShare }: { onShare: () => void }) {
         <ConstructionBackdrop />
       </div>
 
-      <div className="container-x pt-[max(1rem,env(safe-area-inset-top))] pb-16 lg:pb-24">
+      <div className="container-x pt-[max(1rem,env(safe-area-inset-top))] pb-[218px] lg:pb-[300px]">
         <nav className="flex items-center justify-between" aria-label="En-tête">
           <p className="eyebrow text-berry">{company.eyebrow}</p>
           <button
@@ -41,7 +42,8 @@ export default function Hero({ onShare }: { onShare: () => void }) {
         >
           {logo.src ? (
             <h1 className="w-[min(13.5rem,62vw)]">
-              <img src={logo.src} alt={logo.alt} width={logo.width} height={logo.height} fetchPriority="high" className="h-auto w-full" />
+              {/* The SVG logo builds itself on open; logo.src stays the file used for PDF and sharing. */}
+              <AnimatedLogo label={logo.alt} className="h-auto w-full" />
             </h1>
           ) : (
             <h1 className="flex flex-col items-center">

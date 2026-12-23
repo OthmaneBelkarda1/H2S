@@ -1,0 +1,266 @@
+/*
+ * Construction site backdrop (ConstructionBackdrop.tsx) and animated logo (ui/AnimatedLogo.tsx).
+ *
+ * Rule: the base styles are the finished picture. Animations only add motion
+ * on top, so with reduced motion (animation: none) everything is simply still.
+ */
+
+/* ── Inks ──────────────────────────────────────────────────────────────── */
+
+.cx {
+  --cx-ink: var(--color-berry);
+  --cx-sun: var(--color-gold);
+}
+.cx-ink {
+  stroke: var(--cx-ink);
+  stroke-opacity: 0.2;
+}
+.cx-strong {
+  stroke-opacity: 0.34;
+}
+.cx-solid {
+  fill: var(--color-cream);
+}
+.cx-hatch {
+  stroke-opacity: 0.12;
+}
+.cx-dash {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.cx-label {
+  fill: var(--cx-ink);
+  fill-opacity: 0.55;
+  font-family: var(--font-logo);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.cx-load {
+  stroke: var(--cx-sun);
+  stroke-opacity: 0.95;
+}
+.cx-panel {
+  fill: var(--cx-ink);
+  fill-opacity: 0.06;
+}
+.cx-glass {
+  fill: var(--cx-ink);
+  fill-opacity: 0.12;
+}
+.cx-lit {
+  fill: var(--cx-sun);
+  fill-opacity: 0.85;
+}
+.cx-far-block {
+  fill: var(--cx-ink);
+  fill-opacity: 0.045;
+  stroke: var(--cx-ink);
+  stroke-opacity: 0.1;
+  stroke-width: 0.8;
+}
+.cx-twinkle {
+  fill: var(--cx-sun);
+  opacity: 0.5;
+  animation: cx-twinkle 8s ease-in-out infinite;
+}
+.cx-beacon {
+  fill: #ff5a4e;
+  animation: cx-beacon 1.4s steps(1) infinite;
+}
+.cx-spark-core {
+  fill: #fff6c2;
+  stroke: var(--cx-sun);
+  stroke-width: 1;
+}
+.cx-sparks {
+  stroke: var(--cx-sun);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  animation: cx-sparks 0.42s ease-out infinite;
+}
+.cx-drum {
+  stroke: var(--cx-ink);
+  stroke-opacity: 0.32;
+  stroke-dasharray: 0.07 0.06;
+  animation: cx-drum 1.6s linear infinite;
+}
+
+/* Depth: the far city and the site move at different speeds while scrolling. */
+.cx-far {
+  transform: translate3d(0, calc(var(--sy, 0) * 0.16px), 0);
+}
+.cx-panorama {
+  mask-image: linear-gradient(to bottom, transparent 0%, black 7%);
+}
+
+/* ── Crane: pick a beam from the stack, set it on top of the building ─── */
+
+.cx-trolley {
+  animation: cx-trolley 11s ease-in-out infinite;
+}
+.cx-cable {
+  transform-box: fill-box;
+  transform-origin: top;
+  animation: cx-cable 11s ease-in-out infinite;
+}
+.cx-hook {
+  animation: cx-hook 11s ease-in-out infinite;
+}
+.cx-beam {
+  animation: cx-beam 11s linear infinite;
+}
+
+@keyframes cx-trolley {
+  0%, 28% { transform: translateX(0); }
+  42%, 62% { transform: translateX(-126px); }
+  82%, 100% { transform: translateX(0); }
+}
+@keyframes cx-cable {
+  0%, 4% { transform: scaleY(1); }
+  14%, 18% { transform: scaleY(15.6); }
+  28%, 42% { transform: scaleY(1); }
+  48%, 55% { transform: scaleY(1.8); }
+  61%, 100% { transform: scaleY(1); }
+}
+@keyframes cx-hook {
+  0%, 4% { transform: translateY(0); }
+  14%, 18% { transform: translateY(146px); }
+  28%, 42% { transform: translateY(0); }
+  48%, 55% { transform: translateY(8px); }
+  61%, 100% { transform: translateY(0); }
+}
+@keyframes cx-beam {
+  0%, 15% { opacity: 0; }
+  16%, 54% { opacity: 1; }
+  55%, 100% { opacity: 0; }
+}
+
+/* ── Truck ─────────────────────────────────────────────────────────────── */
+
+.cx-truck {
+  animation: cx-truck 26s linear infinite;
+}
+.cx-wheel {
+  animation: cx-spin 0.9s linear infinite;
+}
+@keyframes cx-truck {
+  from { transform: translateX(-420px); }
+  to { transform: translateX(1120px); }
+}
+@keyframes cx-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes cx-drum {
+  to { stroke-dashoffset: -0.26; }
+}
+
+/* ── Small effects ─────────────────────────────────────────────────────── */
+
+@keyframes cx-twinkle {
+  0%, 55% { opacity: 0; }
+  65%, 88% { opacity: 0.85; }
+  100% { opacity: 0; }
+}
+@keyframes cx-beacon {
+  0% { opacity: 1; }
+  50% { opacity: 0.15; }
+}
+@keyframes cx-sparks {
+  0% { transform: scale(0.35); opacity: 1; }
+  100% { transform: scale(1.25); opacity: 0; }
+}
+
+/* ── Drawing-board sides (large screens) ───────────────────────────────── */
+
+.cx-side {
+  opacity: 0.9;
+}
+.cx-board path {
+  animation: cx-board 18s ease-in-out infinite;
+}
+.cx-board-text {
+  animation: cx-board-text 18s ease-in-out infinite;
+}
+.cx-board-late path,
+.cx-board-late.cx-board-text {
+  animation-delay: 5s;
+}
+@keyframes cx-board {
+  0% { stroke-dashoffset: 1; opacity: 1; }
+  34%, 86% { stroke-dashoffset: 0; opacity: 1; }
+  94% { stroke-dashoffset: 0; opacity: 0; }
+  100% { stroke-dashoffset: 1; opacity: 0; }
+}
+@keyframes cx-board-text {
+  0%, 26% { opacity: 0; }
+  36%, 86% { opacity: 1; }
+  94%, 100% { opacity: 0; }
+}
+
+/* ── Pause off screen, still with reduced motion ───────────────────────── */
+
+.cx[data-paused] * {
+  animation-play-state: paused !important;
+}
+
+/* ── Animated logo: builds itself once when the card opens ─────────────── */
+
+.lg-logo {
+  overflow: visible;
+}
+.lg-swoosh,
+.lg-window,
+.lg-tagline {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.lg-swoosh {
+  animation: lg-swoosh 0.8s var(--ease-soft) 0.1s both;
+}
+.lg-tower {
+  animation: lg-rise 1s var(--ease-soft) 0.35s both;
+}
+.lg-sun {
+  animation: lg-rise 1.2s var(--ease-soft) 0.6s both;
+}
+.lg-roof {
+  animation: lg-drop 0.55s var(--ease-soft) both;
+}
+.lg-window {
+  animation: lg-pop 0.4s var(--ease-soft) both;
+}
+.lg-name {
+  animation: lg-fade-up 0.6s var(--ease-soft) 1.45s both;
+}
+.lg-tagline {
+  animation: lg-spread 0.8s var(--ease-soft) 1.65s both;
+}
+@keyframes lg-swoosh {
+  from { transform: scaleX(0); }
+}
+@keyframes lg-rise {
+  from { transform: translateY(80px); }
+}
+@keyframes lg-drop {
+  from { transform: translateY(-16px); opacity: 0; }
+}
+@keyframes lg-pop {
+  from { transform: scale(0); }
+}
+@keyframes lg-fade-up {
+  from { transform: translateY(8px); opacity: 0; }
+}
+@keyframes lg-spread {
+  from { transform: scaleX(0.82); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx *,
+  .lg-logo * {
+    animation: none !important;
+  }
+  .cx-far {
+    transform: none;
+  }
+}
