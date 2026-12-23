@@ -2,6 +2,7 @@ import { m } from 'framer-motion'
 import { Share2 } from 'lucide-react'
 import business from '../config/business'
 import BrandMark from './ui/BrandMark'
+import ConstructionBackdrop from './ConstructionBackdrop'
 import ContactActions from './ContactActions'
 import { EASE } from './ui/Reveal'
 
@@ -11,14 +12,15 @@ export default function Hero({ onShare }: { onShare: () => void }) {
 
   return (
     <header className="relative isolate overflow-hidden bg-[linear-gradient(180deg,var(--color-blush)_0%,var(--color-cream)_100%)]">
-      {/* Decor: faint blueprint grid fading out, a blue glow and a yellow "sun" glow */}
+      {/* Decor: faint blueprint grid fading out, a blue glow, a yellow "sun" glow, and the animated construction scene */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="grid-pattern absolute inset-0 opacity-[0.07] [mask-image:radial-gradient(ellipse_at_50%_20%,black,transparent_70%)]" />
         <div className="absolute -top-24 -left-24 size-72 rounded-full bg-berry/10 blur-3xl" />
         <div className="absolute top-20 -right-24 size-64 rounded-full bg-rose/25 blur-3xl" />
+        <ConstructionBackdrop />
       </div>
 
-      <div className="container-x pt-[max(1rem,env(safe-area-inset-top))] pb-9 lg:pb-14">
+      <div className="container-x pt-[max(1rem,env(safe-area-inset-top))] pb-16 lg:pb-24">
         <nav className="flex items-center justify-between" aria-label="En-tête">
           <p className="eyebrow text-berry">{company.eyebrow}</p>
           <button

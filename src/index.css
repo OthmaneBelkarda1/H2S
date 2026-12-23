@@ -116,6 +116,92 @@
   }
 }
 
+/*
+ * Construction backdrop (src/components/ConstructionBackdrop.tsx): faint blueprint
+ * line art. Base styles are the finished drawing, so with reduced motion (or before
+ * the animation starts) the scene is simply still.
+ */
+@layer components {
+  .cx {
+    --cx-ink: var(--color-berry);
+  }
+  .cx-line {
+    stroke: var(--cx-ink);
+    stroke-opacity: 0.22;
+  }
+  .cx-fill {
+    fill: var(--cx-ink);
+    fill-opacity: 0.08;
+  }
+  .cx-load {
+    stroke: var(--color-gold);
+    stroke-opacity: 0.75;
+  }
+  .cx-scaffold {
+    stroke-dasharray: 3 3;
+  }
+  /* On phones the content takes the whole width: keep the scene to the edges. */
+  .cx-sides {
+    mask-image: linear-gradient(90deg, black 0%, rgb(0 0 0 / 0.5) 26%, rgb(0 0 0 / 0.12) 44%, rgb(0 0 0 / 0.12) 56%, rgb(0 0 0 / 0.5) 74%, black 100%);
+  }
+  @media (min-width: 1024px) {
+    .cx-sides {
+      mask-image: none;
+    }
+  }
+
+  /* Crane: the trolley runs out along the jib, the cable lowers the beam, then everything returns. */
+  .cx-trolley {
+    animation: cx-trolley 14s var(--ease-soft) infinite;
+  }
+  .cx-cable {
+    transform-box: fill-box;
+    transform-origin: top;
+    animation: cx-cable 14s var(--ease-soft) infinite;
+  }
+  .cx-hook {
+    animation: cx-hook 14s var(--ease-soft) infinite;
+  }
+
+  /* Skyline: drawn like a plan, held, faded out, drawn again. */
+  .cx-draw {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    animation: cx-draw 16s ease-in-out infinite;
+  }
+
+  .cx[data-paused] * {
+    animation-play-state: paused !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cx * {
+      animation: none !important;
+    }
+  }
+}
+
+@keyframes cx-trolley {
+  0%, 8% { transform: translateX(0); }
+  32%, 76% { transform: translateX(-112px); }
+  96%, 100% { transform: translateX(0); }
+}
+@keyframes cx-cable {
+  0%, 34% { transform: scaleY(1); }
+  50%, 62% { transform: scaleY(5.5); }
+  76%, 100% { transform: scaleY(1); }
+}
+@keyframes cx-hook {
+  0%, 34% { transform: translateY(0); }
+  50%, 62% { transform: translateY(135px); }
+  76%, 100% { transform: translateY(0); }
+}
+@keyframes cx-draw {
+  0% { stroke-dashoffset: 1; opacity: 1; }
+  45%, 84% { stroke-dashoffset: 0; opacity: 1; }
+  94% { stroke-dashoffset: 0; opacity: 0; }
+  100% { stroke-dashoffset: 1; opacity: 0; }
+}
+
 @utility pb-safe {
   padding-bottom: max(1rem, env(safe-area-inset-bottom));
 }
